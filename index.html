@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>경사났네 성안동 답사 디지털 워크북</title>
+  <style>
+    :root {
+      --bg-paper: #FAF7F0;
+      --bg-card: #FFFFFF;
+      --bg-cream-gold: #F9EED2;
+      --bg-warm-ivory: #FAF5E8;
+      --accent-gold: #D99B26;
+      --accent-gold-dark: #B87A14;
+      --border-sand: #C9A66B;
+      --border-light: #E8DEC8;
+      --text-brown: #3E2C1C;
+      --text-warm: #7A5218;
+      --text-muted: #6B5E51;
+      --stamp-red: #C04A2B;
+      --success: #2E7D5B;
+      --danger: #B83A2D;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--text-brown);
+      font-family: "NanumSquareRound", -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.5;
+      font-size: 15px;
+      overflow-x: hidden;
+    }
+
+    /* iOS Safari 입력창 자동 확대 방지 (16px 이상) */
+    input, select, textarea {
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text-brown);
+    }
+
+    /* 카카오톡 인앱 브라우저 경고 배너 */
+    .kakao-banner {
+      display: none;
+      background: #FFF3CD;
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 10px 14px;
+      font-size: 13.5px;
+      color: var(--text-brown);
+    }
+    .kakao-banner.visible {
+      display: block;
+    }
+    .kakao-banner-title {
+      font-weight: 800;
+      color: var(--stamp-red);
+      margin-bottom: 4px;
+    }
+    .kakao-banner-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 상단 헤더 */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 240, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1.5px solid var(--border-sand);
+      padding: 10px 14px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-brown);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11.5px;
+      color: var(--text-warm);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* 팀 스위치 & 진행바 */
+    .team-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .team-switch {
+      display: flex;
+      background: var(--bg-cream-gold);
+      border: 1px solid var(--border-sand);
+      border-radius: 10px;
+      padding: 2px;
+      flex: 1;
+    }
+    .team-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-brown);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .team-btn.active {
+      background: var(--text-brown);
+      color: #FFFDF7;
+    }
+    .stamp-pill {
+      background: var(--bg-warm-ivory);
+      border: 1.5px solid var(--accent-gold);
+      color: var(--text-warm);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    /* 메인 영역 */
+    .app-main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 24px);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* 배너 영역 */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-sand);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(62, 44, 28, 0.06);
+    }
+    .hero-media {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-cream-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero-media img,
+    .hero-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-footer {
+      padding: 10px 12px;
+      background: var(--bg-warm-ivory);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hero-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 카드 & 섹션 */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-sand);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-brown);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-tag {
+      display: inline-block;
+      background: var(--bg-cream-gold);
+      color: var(--text-warm);
+      border: 1px solid var(--border-sand);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* 메모 박스 (두꺼운 골드 테두리 + 흰색 필기칸) */
+    .memo-box {
+      background: var(--bg-card);
+      border: 2.5px solid var(--accent-gold-dark);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .memo-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-gold-dark);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .memo-textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 10px;
+      background: #FFFFFF;
+      resize: vertical;
+    }
+
+    /* 버튼 */
+    .btn {
+      border: 1.5px solid var(--border-sand);
+      background: var(--bg-cream-gold);
+      color: var(--text-brown);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn:active {
+      transform: scale(0.98);
+    }
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .btn-primary {
+      background: var(--text-brown);
+      border-color: var(--text-brown);
+      color: #FFFDF7;
+    }
+    .btn-gold {
+      background: var(--accent-gold);
+      border-color: var(--accent-gold-dark);
+      color: #FFFDF7;
+    }
+    .btn-danger {
+      background: #FDECEB;
+      border-color: #E3A7A1;
+      color: var(--danger);
+    }
+
+    /* 정보 표 / 리스트 */
+    .kv-list {
+      display: grid;
+      gap: 8px;
+    }
+    .kv-item {
+      background: var(--bg-warm-ivory);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kv-key {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-warm);
+      margin-bottom: 2px;
+    }
+    .kv-val {
+      font-size: 14px;
+      color: var(--text-brown);
+    }
+
+    /* 통시적 단계 */
+    .era-item {
+      border-left: 3.5px solid var(--accent-gold);
+      padding: 4px 0 4px 12px;
+      margin-bottom: 12px;
+    }
+    .era-item:last-child {
+      margin-bottom: 0;
+    }
+    .era-badge {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--text-warm);
+      margin-bottom: 2px;
+    }
+
+    /* 일정·동선 타임라인 */
+    .stop-card {
+      border: 1.5px solid var(--border-light);
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .stop-card.done {
+      background: #FCF9F0;
+      border-color: var(--accent-gold);
+    }
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stop-check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      flex: 1;
+    }
+    .stop-check-label input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--stamp-red);
+      flex-shrink: 0;
+    }
+    .stop-time {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-warm);
+    }
+    .stop-place {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-brown);
+    }
+    .stop-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .stop-reason {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--stamp-red);
+      background: #FDF2EE;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .stamp-badge {
+      display: inline-block;
+      border: 1.5px solid var(--stamp-red);
+      color: var(--stamp-red);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      transform: rotate(-4deg);
+      white-space: nowrap;
+    }
+    .edit-form {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-sand);
+      display: grid;
+      gap: 8px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field-input, .field-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border-sand);
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    /* 정량조사 카운터 & 타이머 */
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      background: var(--bg-warm-ivory);
+      border: 1px solid var(--border-sand);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-brown);
+    }
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .counter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .counter-row:last-child {
+      border-bottom: none;
+    }
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .counter-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .timer-display {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-brown);
+      margin: 6px 0 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 칩 & 질문 목록 */
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border-sand);
+      background: var(--bg-cream-gold);
+      color: var(--text-brown);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 8px 0;
+      font-size: 13.5px;
+    }
+    .q-item:last-child {
+      border-bottom: none;
+    }
+    .q-code {
+      font-weight: 800;
+      color: var(--text-warm);
+      margin-right: 4px;
+    }
+
+    /* 하단 5개 탭 네비게이션 (360px 좁은 화면 한 줄 대응 + Safe Area) */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: #FFFDF7;
+      border-top: 1.5px solid var(--border-sand);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 7px 2px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-btn.active {
+      color: var(--text-brown);
+      background: var(--bg-cream-gold);
+      font-weight: 800;
+    }
+    .nav-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 14px);
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-brown);
+      color: #FFFDF7;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 80;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 375px) {
+      .brand-title { font-size: 14.5px; }
+      .nav-btn { font-size: 10px; padding: 6px 1px; }
+      .app-main { padding: 12px 10px calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 20px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- 카카오톡 인앱 브라우저('바로보기') 감지 안내 배너 -->
+  <div id="kakaoBanner" class="kakao-banner">
+    <div class="kakao-banner-title">카카오톡 '바로보기' 화면에서는 기록 저장·파일 다운로드가 제한될 수 있습니다.</div>
+    <div>오른쪽 위 또는 아래 메뉴(⋮ / ···)에서 <strong>외부 브라우저(Safari · Chrome)로 열기</strong>를 눌러 사용해 주세요.</div>
+    <div class="kakao-banner-actions">
+      <button type="button" class="btn btn-sm btn-primary" onclick="copyCurrentUrl()">현재 주소 복사</button>
+      <button type="button" class="btn btn-sm" onclick="document.getElementById('kakaoBanner').classList.remove('visible')">닫기</button>
+    </div>
+  </div>
+
+  <!-- 상단 고정 헤더 -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-group">
+        <!-- 나침반 & 용두사지 철당간 실루엣 엠블럼 -->
+        <svg class="brand-emblem" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5" fill="#F9EED2" stroke="#3E2C1C" stroke-width="2" />
+          <circle cx="20" cy="20" r="14.5" fill="none" stroke="#D99B26" stroke-width="1.2" stroke-dasharray="2 2" />
+          <rect x="18.5" y="10" width="3" height="18" rx="1" fill="#3E2C1C" />
+          <line x1="15" y1="14" x2="25" y2="14" stroke="#3E2C1C" stroke-width="1.6" />
+          <line x1="15" y1="19" x2="25" y2="19" stroke="#3E2C1C" stroke-width="1.6" />
+          <line x1="15" y1="24" x2="25" y2="24" stroke="#3E2C1C" stroke-width="1.6" />
+          <polygon points="20,6 22.5,10 17.5,10" fill="#C04A2B" />
+        </svg>
+        <div style="min-width:0;">
+          <div class="brand-title">경사났네 성안동 답사 워크북</div>
+          <div class="brand-sub">충북사대부고 · 2026.11.04 09:30 중앙공원 집합</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-sm" onclick="copyKakaoShareGuide()">카톡 안내</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="resetAllData()">초기화</button>
+      </div>
+    </div>
+
+    <div class="team-bar">
+      <div class="team-switch" role="group" aria-label="답사 팀 선택">
+        <button type="button" id="btnTeamA" class="team-btn active" onclick="switchTeam('A')">A팀 (동)</button>
+        <button type="button" id="btnTeamB" class="team-btn" onclick="switchTeam('B')">B팀 (서)</button>
+      </div>
+      <div id="stampCounter" class="stamp-pill">스탬프 0/0</div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- TAB 1: 개요·통시 -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="hero-card">
+        <div id="heroMedia" class="hero-media"></div>
+        <div class="hero-footer">
+          <span class="hero-caption">기본: <code>./banner.png</code> 자동 연동 · 미존재 시 SVG 풍경 표시</span>
+          <div style="display:flex; gap:6px;">
+            <label class="btn btn-sm btn-gold">
+              표지 이미지 불러오기
+              <input type="file" accept="image/*" style="display:none;" onchange="handleBannerUpload(event)" />
+            </label>
+            <button type="button" class="btn btn-sm" onclick="clearCustomBanner()">기본 복원</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. 답사 개요 <span class="section-tag">중앙공원 09:30</span></h2>
+        <div class="kv-list">
+          <div class="kv-item">
+            <div class="kv-key">연구·탐구 주제</div>
+            <div class="kv-val"><strong>통시적 분석을 통한 청주시 성안동 지역 재활성화 방안 제언</strong><br />청주 성안동 상권의 시대별 변화와 쇠퇴 원인 분석을 통한 지역경제 활성화 방안 탐구</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">일시 및 집합 장소</div>
+            <div class="kv-val">2026년 11월 4일 (수) 09:30 ~ 11:30 · 청주시 성안동 일대 (집합 장소: 중앙공원)</div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">장소 개관</div>
+            <div class="kv-val">청주시 상당구에 위치한 성안동은 청주의 역사, 문화, 상업 기능이 집중되어 있는 대표적인 원도심 지역임. 과거 청주읍성이 있었던 자리인 역사적 중심지로, 현재는 상점가를 중심으로 의류 매장과 식당, 카페 등 다양한 상업시설이 밀집해 있음. 또한, 중앙공원과 용두사지 철당간 등 문화유산이 분포해 있어 상업과 문화가 공존하는 공간적 특성을 지님.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">준비물 체크</h2>
+        <div id="prepList" class="kv-list"></div>
+      </div>
+
+      <div class="memo-box">
+        <label for="memoOverview" class="memo-label">[MEMO] 답사 전 궁금한 점 및 유의사항</label>
+        <textarea id="memoOverview" class="memo-textarea" placeholder="답사 전 확인해야 할 질문이나 유의사항을 적어보세요." oninput="saveField('memoOverview', this.value)"></textarea>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. 성안동의 통시적 이해 <span class="section-tag">5단계</span></h2>
+        <div class="era-item">
+          <div class="era-badge">형성기 (조선 ~ 1960년대)</div>
+          <div>조선시대 청주읍성을 중심으로 행정, 교통, 상업 기능이 집중되었던 역사적 중심지임. 현재의 성안길은 과거 청주읍성의 북문과 남문을 연결하던 주요 도로에서 유래함. 일제강점기에는 ‘본정통’이라는 이름으로 불렸으며, 광복 이후에도 중심가의 기능을 유지함. 1950~1960년대는 양복점과 구두점, 잡화점 등 다양한 상점이 자리 잡았고, 1960년대부터 근대적 상권의 형성이 본격화됨.</div>
+        </div>
+        <div class="era-item">
+          <div class="era-badge">성장기 (1960년대 말 ~ 1980년대)</div>
+          <div>1960년대 말 도로 정비와 보행 중심의 상업환경 조성을 계기로 성안길의 상업 기능이 확대됨. 1970년대에는 현대식 상가가 들어서고 다방, 극장, 제과점 등이 밀집하면서 시민들의 주요 소비, 문화 공간으로 발전함. 이후, 1987년 ‘대현지하상가’, 1989년 ‘청주백화점’ 등이 들어서면서 성안길은 의류와 생활 잡화점을 중심으로 한 대규모 상권으로 성장함.</div>
+        </div>
+        <div class="era-item">
+          <div class="era-badge">전성기 (1990년대 ~ 2000년대)</div>
+          <div>성안길은 ‘청주의 명동’, ‘쇼핑 1번지’로 불리며, 청주를 대표하는 중심 상권으로 번성함. ‘청주백화점’과 ‘흥업백화점’ 등 대형 상업시설을 비롯해 의류 매장, 영화관, 음식점 등이 밀집하여 다양한 소비자가 방문함. 1990년대에는 ‘APM쇼핑몰’ 등 높은 매출을 기록할 만큼 청주의 핵심 소비 공간으로 기능함. 상업적 중심성은 2000년대에도 상당히 유지되었으며, 2010년 성안길 상권의 점포 약 2,200개, 종사자 약 6,000명이 언급될 정도로 상권 규모가 컸음.</div>
+        </div>
+        <div class="era-item">
+          <div class="era-badge">쇠퇴기 (1990년대 말 ~ 2024년)</div>
+          <div>1990년대부터 시작된 청주 외곽지역의 택지개발과 신흥 상권 형성으로 성안길의 상업적 중심성이 점차 약화됨. 1999년 고속시외버스터미널의 가경동 이전과 2012년 ‘현대백화점 충청점’ 개점 등은 소비자의 이동과 상권 경쟁을 심화시키는 요인으로 작용함. 여기에 온라인 쇼핑의 확산과 ‘APM쇼핑몰’과 같은 대형 상업시설 폐점, 코로나19에 따른 소비 위축 등이 겹치면서 쇠퇴가 가속화됨. 성안길 상가 공실률은 2020년 21.2%에서 2024년 29.3%로 상승함.</div>
+        </div>
+        <div class="era-item">
+          <div class="era-badge">현재 (2025년 ~ 2026년 이후)</div>
+          <div>성안동은 음식점과 카페, 의류 매장은 기존의 상업 기능을 유지하고 있으나, ‘APM쇼핑몰’과 같은 대형 상업시설의 장기 공실과 유동인구 감소로 과거의 중심 상권 역할이 약화된 상태임. 2026년 1월 보도에 따르면, 청주시가 2025년 도시재생사업 대상지의 건물 417곳을 조사한 결과 공실이 포함된 건물은 217곳으로 나타남. 이에 청주시는 2025년 12월 국토교통부 도시재생사업 공모에 선정되어 2026~2029년 총 250억원 규모의 지역특화재생사업을 추진하게 됨.</div>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <label for="memoEra" class="memo-label">[MEMO] 사전 조사 및 현장 비교 포인트</label>
+        <textarea id="memoEra" class="memo-textarea" placeholder="통시적 변화 내용 중 현장에서 직접 확인해 볼 포인트를 적어보세요." oninput="saveField('memoEra', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 2: 일정·동선 -->
+    <section id="tab-schedule" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">3. 답사 일정 및 동선 <span class="section-tag">실시간 수정 가능</span></h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <a class="btn btn-sm btn-primary" href="https://www.google.com/maps/d/u/0/edit?mid=1Cxb1KXIaoy7ma0uuussV2vfuJ6oPevk&usp=sharing" target="_blank" rel="noopener">구글 마이맵 열기</a>
+          <button type="button" class="btn btn-sm btn-gold" onclick="toggleEditMode()">
+            <span id="editModeLabel">일정·동선 수정 모드 열기</span>
+          </button>
+          <button type="button" class="btn btn-sm" onclick="restoreTeamStops()">원래 동선 복원</button>
+        </div>
+        <div class="kv-list" style="margin-bottom:10px;">
+          <div class="kv-item">
+            <div class="kv-key">전체 일정 (09:30 중앙공원 집합 ~ 11:30 해산)</div>
+            <div class="kv-val">
+              • 09:30 중앙공원 집합 · 09:30~09:35 유의사항 및 안전교육<br />
+              • 09:35~11:20 팀별 현장 답사 및 인터뷰 (A팀 11:00 복귀 / B팀 11:20 복귀)<br />
+              • 11:20~11:30 중앙공원 재집합 및 해산
+            </div>
+          </div>
+          <div class="kv-item">
+            <div class="kv-key">지도 범례 및 추가안 안내</div>
+            <div class="kv-val">빨간 실선: A팀(동) / 파란 실선: B팀(서) / 빨간·파란 마커: 인터뷰 대상 / 노란 마커: 인기 장소 · 추가안(A: 짱이네 본점, 다이소 청주본점 / B: APM쇼핑몰, 성안동 우체국)</div>
+          </div>
+        </div>
+
+        <!-- 현장 시간 일괄 조정 & 추가안 빠른 삽입 -->
+        <div id="editToolbar" style="display:none; background:var(--bg-warm-ivory); border:1px solid var(--border-sand); border-radius:10px; padding:10px; margin-bottom:10px;">
+          <div style="font-size:12.5px; font-weight:800; color:var(--text-warm); margin-bottom:6px;">미완료 일정 시간 일괄 조정</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <button type="button" class="btn btn-sm" onclick="shiftUncheckedMinutes(-5)">-5분 당기기</button>
+            <button type="button" class="btn btn-sm" onclick="shiftUncheckedMinutes(5)">+5분 미루기</button>
+            <button type="button" class="btn btn-sm" onclick="shiftUncheckedMinutes(10)">+10분 미루기</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="addCustomStopRow()">+ 새 일정 추가</button>
+          </div>
+          <div style="font-size:12.5px; font-weight:800; color:var(--text-warm); margin-bottom:6px;">추가안 장소 원터치 추가</div>
+          <div id="extraPlaceChips" class="chip-wrap" style="margin-bottom:0;"></div>
+        </div>
+
+        <div id="stopTimeline"></div>
+      </div>
+
+      <div class="memo-box">
+        <label for="memoSchedule" class="memo-label">[MEMO] 동선 이동 및 현장 특이사항</label>
+        <textarea id="memoSchedule" class="memo-textarea" placeholder="일정 변경 사유, 대기 시간, 골목 특징 등을 메모하세요." oninput="saveField('memoSchedule', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 3: 정량조사 -->
+    <section id="tab-survey" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">4. 팀별 현장 활동지 · 체크리스트</h2>
+        <div id="checklistBox" class="kv-list"></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">실시간 상가 공실률 측정기 <span class="section-tag">2024년 통계 29.3%</span></h2>
+        <div class="stat-grid-2">
+          <div class="stat-box">
+            <div id="vacancyRateDisplay" class="stat-num">0.0%</div>
+            <div class="stat-sub">현장 실측 공실률</div>
+          </div>
+          <div class="stat-box">
+            <div id="vacancyDiffDisplay" class="stat-num">-29.3%p</div>
+            <div class="stat-sub">2024년 통계(29.3%) 대비</div>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div><strong>전체 조사 점포 수</strong></div>
+          <div class="counter-controls">
+            <button type="button" class="btn btn-sm" onclick="adjustSurvey('totalStores', -1)">-1</button>
+            <span id="totalStoresVal" class="counter-val">0</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="adjustSurvey('totalStores', 1)">+1</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div><strong>공실 점포 수</strong></div>
+          <div class="counter-controls">
+            <button type="button" class="btn btn-sm" onclick="adjustSurvey('vacantStores', -1)">-1</button>
+            <span id="vacantStoresVal" class="counter-val">0</span>
+            <button type="button" class="btn btn-sm btn-gold" onclick="adjustSurvey('vacantStores', 1)">+1</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;">
+          <label for="surveyZoneMemo" style="font-size:12px; font-weight:800; color:var(--text-warm); display:block; margin-bottom:4px;">조사 구간(A·B·C) 및 주요 업종 메모</label>
+          <input id="surveyZoneMemo" type="text" class="field-input" placeholder="예: A구간(중앙공원~철당간) 의류·카페 위주" oninput="saveField('surveyZoneMemo', this.value)" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">5분 유동인구 카운터</h2>
+        <div id="timerDisplay" class="timer-display">05:00</div>
+        <div style="display:flex; justify-content:center; gap:8px; margin-bottom:10px;">
+          <button type="button" class="btn btn-sm btn-primary" onclick="startTimer()">시작</button>
+          <button type="button" class="btn btn-sm" onclick="pauseTimer()">일시정지</button>
+          <button type="button" class="btn btn-sm" onclick="resetTimer()">5분 리셋</button>
+        </div>
+        <div class="counter-row">
+          <div><strong>10~20대</strong></div>
+          <div class="counter-controls">
+            <button type="button" class="btn btn-sm" onclick="adjustSurvey('popYouth', -1)">-1</button>
+            <span id="popYouthVal" class="counter-val">0</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="adjustSurvey('popYouth', 1)">+1</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div><strong>30~50대</strong></div>
+          <div class="counter-controls">
+            <button type="button" class="btn btn-sm" onclick="adjustSurvey('popAdult', -1)">-1</button>
+            <span id="popAdultVal" class="counter-val">0</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="adjustSurvey('popAdult', 1)">+1</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <div><strong>60대 이상</strong></div>
+          <div class="counter-controls">
+            <button type="button" class="btn btn-sm" onclick="adjustSurvey('popSenior', -1)">-1</button>
+            <span id="popSeniorVal" class="counter-val">0</span>
+            <button type="button" class="btn btn-sm btn-primary" onclick="adjustSurvey('popSenior', 1)">+1</button>
+          </div>
+        </div>
+        <div class="stat-sub" style="margin-top:6px;">
+          참고자료: <a href="https://www.reb.or.kr/r-one/portal/stat/easyStatPage/T262303140824764.do?isMobileYn=N" target="_blank" rel="noopener">부동산통계정보시스템</a> ·
+          <a href="https://bigdata.sbiz.or.kr/#/hotplace/gis?type=simple&dong=%EC%B6%A9%EC%B2%AD%EB%B6%81%EB%8F%84+%EC%B2%AD%EC%A3%BC%EC%8B%9C+%EC%84%B1%EC%95%88%EB%8F%99" target="_blank" rel="noopener">소상공인 365</a>
+        </div>
+      </div>
+
+      <div class="memo-box">
+        <label for="memoSurvey" class="memo-label">[MEMO] 현장 관찰 및 사진 촬영 기록</label>
+        <textarea id="memoSurvey" class="memo-textarea" placeholder="공실 간판, 골목 분위기, 촬영 사진 번호 등을 기록하세요." oninput="saveField('memoSurvey', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 4: 인터뷰 -->
+    <section id="tab-interview" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">5. 상인 인터뷰 질문 및 기록지</h2>
+        <div class="kv-item" style="margin-bottom:10px;">
+          <div class="kv-key">인터뷰 사전 안내 멘트</div>
+          <div class="kv-val">"안녕하세요, 충북사대부고 동아리 '경사났네'입니다. 성안동 상권의 역사와 변화를 탐구하여 지역 재활성화 방안을 모색하고자 인터뷰를 요청드립니다. 응답 내용은 순수 학술·탐구 목적으로만 활용되며 익명으로 안전하게 처리됩니다. 원활한 기록을 위해 음성 녹음을 진행해도 괜찮으실까요?"</div>
+        </div>
+        <div id="questionList"></div>
+      </div>
+
+      <div id="interviewCardsContainer"></div>
+
+      <div class="memo-box">
+        <label for="memoInterview" class="memo-label">[MEMO] 인터뷰 종합 비교 및 현장 분위기</label>
+        <textarea id="memoInterview" class="memo-textarea" placeholder="상인분들의 공통 의견이나 인상 깊었던 발언을 종합해 적어보세요." oninput="saveField('memoInterview', this.value)"></textarea>
+      </div>
+    </section>
+
+    <!-- TAB 5: 심화·내보내기 -->
+    <section id="tab-export" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">6. 심화 탐구 및 최종 보고서 아이디어 메모</h2>
+        <div class="memo-box" style="margin-bottom:10px;">
+          <label for="ideaInsight" class="memo-label">1) 최종 보고서에 꼭 담고 싶은 현장 발견 및 인사이트</label>
+          <textarea id="ideaInsight" class="memo-textarea" placeholder="답사 전 예상과 달랐던 점, 인상 깊었던 상인 발언 등" oninput="saveField('ideaInsight', this.value)"></textarea>
+        </div>
+        <div class="memo-box" style="margin-bottom:10px;">
+          <label for="ideaTopic" class="memo-label">2) 추가로 조사해 보고 싶은 심화 탐구 주제</label>
+          <textarea id="ideaTopic" class="memo-textarea" placeholder="예: 타 지역 원도심 재생 성공 사례 비교, 2026~2029 청주시 지역특화재생사업 세부 계획 분석, 청년 창업·팝업스토어 유치 가능성 등" oninput="saveField('ideaTopic', this.value)"></textarea>
+        </div>
+        <div class="memo-box" style="margin-bottom:0;">
+          <label for="ideaProposal" class="memo-label">3) 성안동 상권 재활성화를 위한 우리 팀의 제언 아이디어</label>
+          <textarea id="ideaProposal" class="memo-textarea" placeholder="단기·장기 아이디어 자유 기록" oninput="saveField('ideaProposal', this.value)"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">기록 내보내기</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="copyReportMarkdown()">보고서 초안 복사</button>
+          <button type="button" class="btn btn-gold" onclick="downloadMarkdown()">보고서(.md) 저장</button>
+          <button type="button" class="btn" onclick="downloadSurveyCsv()">정량조사(.csv) 저장</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 하단 5개 탭 바 -->
+  <nav class="bottom-nav" aria-label="주요 메뉴">
+    <button type="button" id="nav-overview" class="nav-btn active" onclick="switchTab('overview')">
+      <span class="nav-icon">📘</span><span>개요·통시</span>
+    </button>
+    <button type="button" id="nav-schedule" class="nav-btn" onclick="switchTab('schedule')">
+      <span class="nav-icon">🗺️</span><span>일정·동선</span>
+    </button>
+    <button type="button" id="nav-survey" class="nav-btn" onclick="switchTab('survey')">
+      <span class="nav-icon">📊</span><span>정량조사</span>
+    </button>
+    <button type="button" id="nav-interview" class="nav-btn" onclick="switchTab('interview')">
+      <span class="nav-icon">🎙️</span><span>인터뷰</span>
+    </button>
+    <button type="button" id="nav-export" class="nav-btn" onclick="switchTab('export')">
+      <span class="nav-icon">📤</span><span>심화·내보내기</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'gyeongsanatne_seongan_workbook_v1';
+
+    const PREP_ITEMS = [
+      { id: 'phone', name: '휴대폰', desc: '위치 확인, 경로 확인, 답사자료집 확인, 인터뷰 녹음 및 사진 촬영' },
+      { id: 'stationery', name: '필기구 및 클립보드(필수)', desc: '답사자료집 휴대 및 현장 메모, 인터뷰 답변 기록' },
+      { id: 'water', name: '물(선택)', desc: '이동 시 음용' },
+      { id: 'battery', name: '
